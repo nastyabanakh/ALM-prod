@@ -81,13 +81,22 @@ import '../styles/typography.css';
   </main>
   <footer class="privacy-footer">
     <div class="privacy-footer__top">
-      <div>
-        <a href="mailto:office@alemhomes.com">office@alemhomes.com</a>
-        <a href="tel:+12064464350">(206) 446-4350</a>
+      <div class="privacy-footer__contacts">
+        <span class="privacy-footer__bullet" aria-hidden="true"></span>
+        <a class="privacy-footer__contact" href="mailto:office@alemhomes.com">office@alemhomes.com</a>
+        <a class="privacy-footer__contact" href="tel:+12064464350">(206) 446-4350</a>
+        <a class="privacy-footer__cta" href="/#contact">Schedule a consultation <span aria-hidden="true">↗</span></a>
       </div>
       <nav aria-label="Footer navigation">
-        <a href="/">Home</a>
-        <a href="/#contact">Discuss your project</a>
+        <span class="privacy-footer__bullet" aria-hidden="true"></span>
+        <a href="/#construction">Custom homes</a>
+        <a href="/#process">Process</a>
+        <a href="/#about">About ALEM</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+      <nav aria-label="Legal information">
+        <span class="privacy-footer__bullet" aria-hidden="true"></span>
         <a href="/privacy-policy/" aria-current="page">Privacy Policy</a>
       </nav>
     </div>
@@ -108,9 +117,9 @@ import '../styles/typography.css';
   .privacy__back span { font-size: 24rem; }
   .privacy__intro { display: grid; grid-template-columns: 1fr 2fr; gap: var(--gap-r); padding-top: var(--gap-xl); padding-bottom: var(--gap-m); }
   .privacy__eyebrow { display: flex; align-items: center; align-self: start; gap: var(--gap-xs); font-family: var(--font-body); font-size: var(--font-size-text-s); text-transform: uppercase; }
-  .privacy__eyebrow::before { content: ''; width: 8rem; height: 8rem; background: currentColor; }
+  .privacy__eyebrow::before { content: ''; width: 8rem; height: 8rem; background: var(--color-bullet); }
   h1 { max-width: 850rem; font-size: 86rem; line-height: 1; letter-spacing: -3rem; }
-  .privacy__date { margin-top: var(--gap-p); font-family: var(--font-body); font-size: var(--font-size-text-s); }
+  .privacy__date { margin-top: var(--gap-p); font-family: var(--font-body); font-size: 15px; line-height: 1.4; opacity: .9; }
   .privacy__summary { max-width: 680rem; margin-top: var(--gap-t); font-size: var(--font-size-prose); line-height: 1.6; }
   section { display: grid; grid-template-columns: 1fr 2fr; gap: var(--gap-r); padding-top: var(--gap-r); padding-bottom: var(--gap-t); border-top: 1rem solid rgb(19 19 19 / 20%); }
   h2 { max-width: 310rem; font-size: var(--font-size-h3); line-height: 1.25; }
@@ -118,20 +127,28 @@ import '../styles/typography.css';
   section p + p { margin-top: var(--gap-p); }
   section a { text-decoration: underline; text-underline-offset: 3rem; }
   a:focus-visible { outline: 2rem solid currentColor; outline-offset: 5rem; }
-  .privacy-footer { background-color: var(--bg-dark); background-image: var(--bg-pattern-dark); background-repeat: repeat; background-size: 30rem 30rem; color: var(--color-white); padding: var(--gap-t) var(--gap-r) var(--gap-r); }
-  .privacy-footer__top { display: flex; justify-content: space-between; gap: var(--gap-r); padding-top: var(--gap-m); padding-bottom: var(--gap-m); border-top: 1rem solid currentColor; font-size: var(--font-size-text-l); }
-  .privacy-footer__top div, .privacy-footer nav { display: flex; flex-direction: column; gap: var(--gap-xs); }
-  .privacy-footer__top a { display: inline-flex; align-items: center; min-height: 44rem; }
+  .privacy-footer { background-color: var(--bg-dark); background-image: var(--bg-pattern-dark); background-repeat: repeat; background-size: 30rem 30rem; color: var(--color-white); padding: 60rem 40rem; }
+  .privacy-footer__top { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 40rem; max-width: 1360rem; margin-inline: auto; padding-bottom: 50rem; }
+  .privacy-footer__contacts, .privacy-footer nav { display: flex; flex-direction: column; align-items: start; gap: 8rem; min-width: 0; }
+  .privacy-footer__bullet { width: 6rem; height: 6rem; flex-shrink: 0; background: var(--color-bullet); margin-bottom: 28rem; }
+  .privacy-footer__top a { font-size: 14rem; line-height: 1.4; text-transform: uppercase; }
+  .privacy-footer__top .privacy-footer__contact { font-size: 24rem; font-weight: 700; overflow-wrap: anywhere; }
+  .privacy-footer__top .privacy-footer__cta { display: inline-flex; align-items: center; justify-content: space-between; gap: 24rem; min-height: 44rem; margin-top: 48rem; padding: 12rem 16rem; background: var(--bg-white); color: var(--color-dark); }
   .privacy-footer a:hover { text-decoration: underline; text-underline-offset: 4rem; }
-  .privacy-footer__bottom { display: flex; justify-content: space-between; align-items: end; gap: var(--gap-r); border-top: 1rem solid currentColor; padding-top: var(--gap-r); }
-  .privacy-footer__bottom p { font-size: var(--font-size-text-s); }
-  .privacy-footer__wordmark { font-size: 206rem; font-weight: 700; line-height: .85; letter-spacing: -10rem; }
-  .privacy-footer__wordmark span { font-size: 70rem; vertical-align: top; letter-spacing: 0; }
+  .privacy-footer__bottom { display: flex; justify-content: space-between; align-items: end; gap: 40rem; max-width: 1360rem; margin-inline: auto; border-top: 1rem solid rgb(252 250 239 / 20%); padding-top: 30rem; }
+  .privacy-footer__bottom p { flex-shrink: 0; font-size: 14rem; opacity: .6; padding-bottom: 20rem; }
+  .privacy-footer__wordmark { display: inline-flex; align-items: start; font-size: 206rem; font-weight: 700; line-height: .85; letter-spacing: -2rem; white-space: nowrap; }
+  .privacy-footer__wordmark span { font-size: 70rem; line-height: 1; letter-spacing: 0; }
   @media (min-width: 480px) and (max-width: 1024px) {
     .privacy { --font-size-prose: 28rem; --font-size-text-s: 22rem; --font-size-text-m: 25rem; --font-size-h3: 31rem; }
     h1 { font-size: 88rem; }
     .privacy__intro, section { grid-template-columns: 1fr 2fr; }
     .privacy__brand { font-size: 48rem; }
+    .privacy-footer__top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .privacy-footer__contacts { grid-column: 1 / -1; }
+    .privacy-footer__top a, .privacy-footer__bottom p { font-size: 26rem; }
+    .privacy-footer__top .privacy-footer__contact { font-size: 36rem; }
+    .privacy-footer__top a { min-height: 64rem; }
   }
   @media (max-width: 479px) {
     .privacy { padding-right: var(--gap-p); padding-left: var(--gap-p); padding-bottom: var(--gap-m); }
@@ -142,10 +159,16 @@ import '../styles/typography.css';
     section { grid-template-columns: 1fr; gap: var(--gap-s); }
     h2 { max-width: 100%; }
     .privacy__back { gap: var(--gap-xs); }
-    .privacy-footer { padding-right: var(--gap-p); padding-left: var(--gap-p); }
-    .privacy-footer__top { flex-direction: column; }
+    .privacy-footer { padding: 40rem var(--gap-p); }
+    .privacy-footer__top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36rem 20rem; padding-bottom: 36rem; }
+    .privacy-footer__contacts { grid-column: 1 / -1; }
+    .privacy-footer__bullet { margin-bottom: 16rem; }
+    .privacy-footer__top a { min-height: 44rem; display: inline-flex; align-items: center; font-size: 13rem; }
+    .privacy-footer__top .privacy-footer__contact { font-size: 20rem; }
+    .privacy-footer__top .privacy-footer__cta { margin-top: 16rem; }
+    .privacy-footer__bottom p { font-size: 12rem; padding-bottom: 0; }
     .privacy-footer__bottom { align-items: start; flex-direction: column; gap: var(--gap-t); }
-    .privacy-footer__wordmark { font-size: 115rem; letter-spacing: -5rem; }
-    .privacy-footer__wordmark span { font-size: 40rem; }
+    .privacy-footer__wordmark { font-size: 98rem; letter-spacing: -2rem; }
+    .privacy-footer__wordmark span { font-size: 30rem; }
   }
 </style>
