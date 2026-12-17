@@ -100,16 +100,17 @@ import '../styles/typography.css';
 </html>
 
 <style>
-  .privacy { background: var(--bg-white); color: var(--color-dark); padding: 0 var(--gap-r) var(--gap-xl); }
+  .privacy { position: relative; isolation: isolate; background: var(--bg-white); color: var(--color-dark); padding: 0 var(--gap-r) var(--gap-xl); }
+  .privacy::before { content: ''; position: absolute; z-index: -1; inset: 0; background-image: var(--bg-pattern-dark); background-repeat: repeat; background-size: 30rem 30rem; filter: invert(1); pointer-events: none; }
   .privacy__header { display: flex; align-items: center; justify-content: space-between; gap: var(--gap-p); min-height: 100rem; border-bottom: 1rem solid currentColor; }
   .privacy__brand { font-size: var(--font-size-logo); font-weight: 700; letter-spacing: -1rem; }
   .privacy__back { display: inline-flex; align-items: center; gap: var(--gap-p); min-height: 44rem; font-size: var(--font-size-text-m); text-transform: uppercase; }
   .privacy__back span { font-size: 24rem; }
   .privacy__intro { display: grid; grid-template-columns: 1fr 2fr; gap: var(--gap-r); padding-top: var(--gap-xl); padding-bottom: var(--gap-m); }
-  .privacy__eyebrow { display: flex; align-items: center; align-self: start; gap: var(--gap-xs); font-family: var(--font-mono); font-size: var(--font-size-text-s); text-transform: uppercase; }
-  .privacy__eyebrow::before { content: ''; width: 8rem; height: 8rem; background: var(--color-bullet); }
+  .privacy__eyebrow { display: flex; align-items: center; align-self: start; gap: var(--gap-xs); font-family: var(--font-body); font-size: var(--font-size-text-s); text-transform: uppercase; }
+  .privacy__eyebrow::before { content: ''; width: 8rem; height: 8rem; background: currentColor; }
   h1 { max-width: 850rem; font-size: 86rem; line-height: 1; letter-spacing: -3rem; }
-  .privacy__date { margin-top: var(--gap-p); font-family: var(--font-mono); font-size: var(--font-size-text-s); }
+  .privacy__date { margin-top: var(--gap-p); font-family: var(--font-body); font-size: var(--font-size-text-s); }
   .privacy__summary { max-width: 680rem; margin-top: var(--gap-t); font-size: var(--font-size-prose); line-height: 1.6; }
   section { display: grid; grid-template-columns: 1fr 2fr; gap: var(--gap-r); padding-top: var(--gap-r); padding-bottom: var(--gap-t); border-top: 1rem solid rgb(19 19 19 / 20%); }
   h2 { max-width: 310rem; font-size: var(--font-size-h3); line-height: 1.25; }
@@ -117,7 +118,7 @@ import '../styles/typography.css';
   section p + p { margin-top: var(--gap-p); }
   section a { text-decoration: underline; text-underline-offset: 3rem; }
   a:focus-visible { outline: 2rem solid currentColor; outline-offset: 5rem; }
-  .privacy-footer { background: var(--bg-white); color: var(--color-dark); padding: 0 var(--gap-r) var(--gap-r); }
+  .privacy-footer { background-color: var(--bg-dark); background-image: var(--bg-pattern-dark); background-repeat: repeat; background-size: 30rem 30rem; color: var(--color-white); padding: var(--gap-t) var(--gap-r) var(--gap-r); }
   .privacy-footer__top { display: flex; justify-content: space-between; gap: var(--gap-r); padding-top: var(--gap-m); padding-bottom: var(--gap-m); border-top: 1rem solid currentColor; font-size: var(--font-size-text-l); }
   .privacy-footer__top div, .privacy-footer nav { display: flex; flex-direction: column; gap: var(--gap-xs); }
   .privacy-footer__top a { display: inline-flex; align-items: center; min-height: 44rem; }
