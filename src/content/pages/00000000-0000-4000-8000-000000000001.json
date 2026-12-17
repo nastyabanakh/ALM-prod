@@ -629,11 +629,7 @@
         "legalLinks": [
           {
             "label": "PRIVACY POLICY",
-            "href": "#privacy"
-          },
-          {
-            "label": "TERMS, IF REQUIRED",
-            "href": "#terms"
+            "href": "/privacy-policy/"
           }
         ],
         "ctaText": "SCHEDULE A CONSULTATION",
